@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Thamani — Know your worth. Grow your wealth.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --bg:          #f3ede0;
+  --surface:     #e9e1cf;
+  --surface2:    #dfd6c2;
+  --cream:       #faf6ed;
+  --forest:      #2b3f32;
+  --forest2:     #3d5848;
+  --forest3:     #537360;
+  --terra:       #b55a33;
+  --terra2:      #cc6b41;
+  --rose:        #be8078;
+  --rose2:       #d49990;
+  --text:        #251e17;
+  --muted:       #7d6f62;
+  --muted2:      #a39485;
+  --border:      #cec3b0;
+  --border2:     #bdb0a0;
+
+  --c-preserve:  #2b3f32;
+  --c-grow:      #4d7a5c;
+  --c-earn:      #be8078;
+  --c-build:     #b55a33;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ─── Shell ─────────────────────────────────────────────────────────── */
+.shell {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 0 20px 100px;
+}
+
+/* ─── Brand header ───────────────────────────────────────────────────── */
+.brand {
+  padding: 40px 0 30px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 44px;
+}
+.brand-name {
+  font-family: 'Fraunces', serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--forest);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.brand-tag {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* ─── Progress bar ───────────────────────────────────────────────────── */
+.progress {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 52px;
+  position: relative;
+}
+.progress::before {
+  content: '';
+  position: absolute;
+  top: 13px;
+  left: 14px;
+  right: 14px;
+  height: 1px;
+  background: var(--border);
+  z-index: 0;
+}
+.p-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 1;
+}
+.p-dot {
+  width: 27px; height: 27px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: all 0.35s;
+}
+.p-step.active .p-dot {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--cream);
+}
+.p-step.done .p-dot {
+  background: var(--terra);
+  border-color: var(--terra);
+  color: var(--cream);
+  font-size: 12px;
+}
+.p-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted2);
+  white-space: nowrap;
+}
+.p-step.active .p-label { color: var(--forest); }
+.p-step.done .p-label   { color: var(--terra); }
+
+/* ─── Stage transitions ──────────────────────────────────────────────── */
+.stage { display: none; }
+.stage.active { display: block; animation: riseIn 0.42s cubic-bezier(0.22,1,0.36,1) both; }
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Stage headings ─────────────────────────────────────────────────── */
+.eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--terra);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.stage-h {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(28px, 6vw, 42px);
+  font-weight: 600;
+  color: var(--forest);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.stage-sub {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 36px;
+}
+
+/* ─── Hero income input ──────────────────────────────────────────────── */
+.income-wrap {
+  background: var(--cream);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 6px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.income-wrap:focus-within {
+  border-color: var(--forest);
+  box-shadow: 0 0 0 4px rgba(43,63,50,0.1);
+}
+.income-prefix {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(20px, 4vw, 28px);
+  color: var(--muted);
+  font-weight: 300;
+  flex-shrink: 0;
+}
+.income-wrap input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: 'Fraunces', serif;
+  font-size: clamp(30px, 7vw, 52px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  padding: 18px 0;
+  -moz-appearance: textfield;
+  min-width: 0;
+}
+.income-wrap input::-webkit-outer-spin-button,
+.income-wrap input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.income-wrap input::placeholder { color: var(--border2); }
+
+/* ─── Standard field ─────────────────────────────────────────────────── */
+.field { margin-bottom: 20px; }
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--forest);
+  margin-bottom: 8px;
+}
+.kes-wrap {
+  position: relative;
+}
+.kes-wrap .kes-pre {
+  position: absolute;
+  left: 16px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted2);
+  pointer-events: none;
+}
+.kes-wrap input {
+  width: 100%;
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  padding: 14px 16px 14px 58px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -moz-appearance: textfield;
+}
+.kes-wrap input::-webkit-outer-spin-button,
+.kes-wrap input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.kes-wrap input:focus {
+  border-color: var(--forest);
+  box-shadow: 0 0 0 3px rgba(43,63,50,0.09);
+}
+
+/* ─── Expense rows ───────────────────────────────────────────────────── */
+.expense-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.exp-row {
+  display: grid;
+  grid-template-columns: 1fr 170px;
+  gap: 12px;
+  align-items: center;
+}
+.exp-label {
+  font-size: 15px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+}
+.exp-icon { font-size: 19px; }
+.exp-kes { position: relative; }
+.exp-kes .kes-pre {
+  position: absolute;
+  left: 12px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted2);
+  pointer-events: none;
+}
+.exp-kes input {
+  width: 100%;
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 11px 12px 11px 42px;
+  outline: none;
+  transition: border-color 0.2s;
+  -moz-appearance: textfield;
+}
+.exp-kes input::-webkit-outer-spin-button,
+.exp-kes input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.exp-kes input:focus { border-color: var(--forest); }
+
+/* Custom expense row */
+.custom-exp-row {
+  display: grid;
+  grid-template-columns: 1fr 170px 34px;
+  gap: 10px;
+  align-items: center;
+}
+.custom-exp-row input.name-in {
+  width: 100%;
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  padding: 11px 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.custom-exp-row input.name-in:focus { border-color: var(--forest); }
+
+/* ─── Totals banner ──────────────────────────────────────────────────── */
+.totals-strip {
+  background: var(--forest);
+  border-radius: 16px;
+  padding: 22px 24px;
+  display: flex;
+  gap: 0;
+  margin: 24px 0 28px;
+}
+.t-item {
+  flex: 1;
+  padding: 0 16px;
+  border-right: 1px solid rgba(250,246,237,0.12);
+}
+.t-item:first-child { padding-left: 0; }
+.t-item:last-child  { padding-right: 0; border-right: none; }
+.t-item-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(250,246,237,0.5);
+  margin-bottom: 5px;
+}
+.t-item-val {
+  font-family: 'Fraunces', serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--cream);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.t-item-val.green  { color: #90d4a8; }
+.t-item-val.red    { color: #e8a090; }
+
+/* ─── Add / remove buttons ───────────────────────────────────────────── */
+.add-row-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: none;
+  border: 1.5px dashed var(--border2);
+  border-radius: 10px;
+  color: var(--muted);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 11px 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 2px;
+}
+.add-row-btn:hover {
+  border-color: var(--forest);
+  color: var(--forest);
+  background: rgba(43,63,50,0.04);
+}
+.rm-btn {
+  background: none;
+  border: none;
+  color: var(--muted2);
+  cursor: pointer;
+  font-size: 16px;
+  padding: 6px;
+  border-radius: 6px;
+  transition: color 0.18s;
+  line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+}
+.rm-btn:hover { color: var(--terra); }
+
+/* ─── CTA buttons ────────────────────────────────────────────────────── */
+.btn-primary {
+  display: block;
+  width: 100%;
+  background: var(--forest);
+  color: var(--cream);
+  border: none;
+  border-radius: 14px;
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+  padding: 17px 32px;
+  cursor: pointer;
+  margin-top: 24px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 2px 12px rgba(43,63,50,0.15);
+}
+.btn-primary:hover {
+  background: var(--forest2);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(43,63,50,0.2);
+}
+.btn-primary:active { transform: translateY(0); box-shadow: none; }
+
+.btn-back {
+  display: block;
+  width: 100%;
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  color: var(--muted);
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 14px 32px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.2s;
+}
+.btn-back:hover { border-color: var(--forest); color: var(--forest); }
+
+/* ─── Surplus context chip ───────────────────────────────────────────── */
+.surplus-chip {
+  background: rgba(43,63,50,0.07);
+  border: 1px solid rgba(43,63,50,0.15);
+  border-radius: 10px;
+  padding: 13px 18px;
+  font-size: 14px;
+  color: var(--forest);
+  margin-bottom: 22px;
+}
+.surplus-chip strong { font-weight: 700; }
+
+/* ─── Section separator ──────────────────────────────────────────────── */
+.sep {
+  height: 1px;
+  background: var(--border);
+  margin: 34px 0;
+}
+
+/* ─── Section label inside stage ─────────────────────────────────────── */
+.sec-title {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--forest);
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.sec-sub { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+
+/* ─── Profile cards ──────────────────────────────────────────────────── */
+.profile-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+.profile-card {
+  background: var(--cream);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: border-color 0.22s, background 0.22s;
+}
+.profile-card:hover { border-color: var(--forest2); }
+.profile-card.sel   { border-color: var(--forest); background: rgba(43,63,50,0.05); }
+.pc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.pc-name {
+  font-family: 'Fraunces', serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--forest);
+}
+.pc-check {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  color: transparent;
+  transition: all 0.22s;
+}
+.profile-card.sel .pc-check {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--cream);
+}
+.pc-desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 99px;
+  color: var(--cream);
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+.pill.dim { opacity: 0.32; }
+.pill-p { background: var(--c-preserve); }
+.pill-g { background: var(--c-grow); }
+.pill-e { background: var(--c-earn); }
+.pill-b { background: var(--c-build); }
+
+/* ─── Allocation summary bar ─────────────────────────────────────────── */
+.alloc-bar {
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.alloc-bar-label { font-size: 14px; color: var(--muted); }
+.alloc-num {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 700;
+  transition: color 0.2s;
+}
+.alloc-num.ok   { color: var(--forest); }
+.alloc-num.warn { color: var(--terra); }
+.alloc-hint { font-size: 12px; color: var(--muted2); text-align: right; margin-bottom: 22px; }
+
+/* ─── Bucket cards ───────────────────────────────────────────────────── */
+.bucket {
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  transition: border-color 0.2s;
+}
+.bucket[data-b="preserve"] { --bc: var(--c-preserve); }
+.bucket[data-b="grow"]     { --bc: var(--c-grow); }
+.bucket[data-b="earn"]     { --bc: var(--c-earn); }
+.bucket[data-b="build"]    { --bc: var(--c-build); }
+.bucket:focus-within { border-color: var(--bc); }
+
+.bucket-top {
+  display: flex;
+  gap: 16px;
+  padding: 20px 20px 16px;
+  align-items: flex-start;
+}
+.bucket-info { flex: 1; min-width: 0; }
+.b-emoji { font-size: 22px; margin-bottom: 5px; }
+.b-name {
+  font-family: 'Fraunces', serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--bc);
+  margin-bottom: 5px;
+  letter-spacing: -0.02em;
+}
+.b-desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
+.b-eg   { font-size: 12px; color: var(--muted2); margin-top: 5px; font-style: italic; }
+
+.bucket-pct-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.bpc-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted2);
+}
+.bpc-input {
+  width: 78px;
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: 'Fraunces', serif;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  padding: 8px 6px;
+  outline: none;
+  transition: border-color 0.2s;
+  -moz-appearance: textfield;
+}
+.bpc-input::-webkit-outer-spin-button,
+.bpc-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.bpc-input:focus { border-color: var(--bc); }
+.bpc-pct  { font-size: 12px; color: var(--muted2); font-weight: 600; }
+.bpc-mo   { font-size: 12px; color: var(--muted2); text-align: center; margin-top: 2px; }
+.bpc-mo strong { color: var(--text); }
+
+.bucket-bottom {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 16px 20px;
+}
+.instr-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.instr-card {
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.instr-row {
+  display: grid;
+  grid-template-columns: 1fr 110px 30px;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+}
+.instr-balance-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 8px;
+}
+.instr-bal-label {
+  font-size: 11px;
+  color: var(--muted2);
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-left: 4px;
+}
+.instr-bal-wrap {
+  position: relative;
+  flex: 1;
+}
+.instr-bal-wrap .bal-pre {
+  position: absolute;
+  left: 10px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted2);
+  pointer-events: none;
+}
+.instr-bal-wrap input {
+  width: 100%;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  color: var(--text);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 13px;
+  padding: 7px 10px 7px 36px;
+  outline: none;
+  transition: border-color 0.2s;
+  -moz-appearance: textfield;
+}
+.instr-bal-wrap input::-webkit-outer-spin-button,
+.instr-bal-wrap input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.instr-bal-wrap input:focus { border-color: var(--bc, var(--forest)); }
+.instr-bal-wrap input::placeholder { color: var(--border2); font-size: 12px; }
+.instr-text {
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 14px;
+  padding: 9px 12px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+.instr-text:focus { border-color: var(--bc, var(--forest)); }
+.rate-wrap { position: relative; }
+.rate-wrap .rate-suf {
+  position: absolute;
+  right: 10px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: var(--muted2);
+  pointer-events: none;
+}
+.rate-wrap input {
+  width: 100%;
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 14px;
+  padding: 9px 26px 9px 10px;
+  outline: none;
+  transition: border-color 0.2s;
+  -moz-appearance: textfield;
+}
+.rate-wrap input::-webkit-outer-spin-button,
+.rate-wrap input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.rate-wrap input:focus { border-color: var(--bc, var(--forest)); }
+
+/* ─── Error messages ─────────────────────────────────────────────────── */
+.err {
+  background: rgba(181,90,51,0.1);
+  border: 1px solid rgba(181,90,51,0.3);
+  border-radius: 9px;
+  color: var(--terra);
+  font-size: 13px;
+  padding: 10px 14px;
+  margin-top: 8px;
+  display: none;
+}
+.err.show { display: block; }
+
+/* ─── Output ─────────────────────────────────────────────────────────── */
+/* Monthly cards grid */
+.mo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.mo-card {
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid transparent;
+}
+.mo-card.preserve { background: rgba(43,63,50,0.08);   border-color: rgba(43,63,50,0.18); }
+.mo-card.grow     { background: rgba(77,122,92,0.08);   border-color: rgba(77,122,92,0.2); }
+.mo-card.earn     { background: rgba(190,128,120,0.09); border-color: rgba(190,128,120,0.22); }
+.mo-card.build    { background: rgba(181,90,51,0.08);   border-color: rgba(181,90,51,0.2); }
+.mo-emoji { font-size: 22px; margin-bottom: 8px; }
+.mo-bucket-name {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+.mo-card.preserve .mo-bucket-name { color: var(--c-preserve); }
+.mo-card.grow     .mo-bucket-name { color: var(--c-grow); }
+.mo-card.earn     .mo-bucket-name { color: var(--c-earn); }
+.mo-card.build    .mo-bucket-name { color: var(--c-build); }
+.mo-amount {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(20px, 4vw, 27px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.mo-pct {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(0,0,0,0.06);
+  border-radius: 99px;
+  padding: 2px 8px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.mo-instrs { display: flex; flex-direction: column; gap: 4px; }
+.mo-instr {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mo-instr span:last-child { font-weight: 500; color: var(--text); white-space: nowrap; }
+
+/* Projection table */
+.tbl-scroll {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 500px;
+  margin-bottom: 32px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 900px;
+  table-layout: fixed;
+}
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface);
+}
+thead th {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted2);
+  font-weight: 600;
+  padding: 12px 10px;
+  text-align: right;
+  border-bottom: 2px solid var(--border2);
+  white-space: nowrap;
+  overflow: hidden;
+}
+thead th:first-child { text-align: left; width: 220px; }
+
+/* Bucket header rows — coloured background per bucket */
+.tr-bucket td {
+  padding: 13px 10px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-top: 2px solid var(--border2);
+}
+.tr-bucket td:first-child { text-align: left; }
+.tr-bucket td:not(:first-child) { text-align: right; }
+.tr-bucket-preserve { background: rgba(43,63,50,0.09); }
+.tr-bucket-preserve td { color: var(--c-preserve) !important; }
+.tr-bucket-grow     { background: rgba(77,122,92,0.09); }
+.tr-bucket-grow     td { color: var(--c-grow) !important; }
+.tr-bucket-earn     { background: rgba(190,128,120,0.09); }
+.tr-bucket-earn     td { color: var(--c-earn) !important; }
+.tr-bucket-build    { background: rgba(181,90,51,0.09); }
+.tr-bucket-build    td { color: var(--c-build) !important; }
+
+/* Instrument rows */
+tbody tr { border-bottom: 1px solid var(--border); }
+.tr-instr td {
+  padding: 10px 10px;
+  text-align: right;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tr-instr td:first-child {
+  text-align: left;
+  color: var(--text);
+  font-weight: 500;
+  padding-left: 22px;
+}
+
+/* Sub-rows: balance and contributions breakdown */
+.tr-bal-row td {
+  padding: 5px 10px;
+  text-align: right;
+  color: var(--muted2);
+  font-size: 11px;
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgba(0,0,0,0.015);
+}
+.tr-bal-row td:first-child {
+  text-align: left;
+  padding-left: 38px;
+}
+
+/* Grand total row */
+.tr-total {
+  position: sticky;
+  bottom: 0;
+  background: var(--forest);
+  z-index: 1;
+}
+.tr-total td {
+  padding: 13px 10px;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  color: var(--cream) !important;
+  font-size: 14px;
+  white-space: nowrap;
+  text-align: right;
+}
+.tr-total td:first-child { text-align: left; }
+
+/* Growth chart */
+.chart-wrap {
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 20px 16px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.chart-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted2);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+#growthChart {
+  width: 100%;
+  display: block;
+  height: auto;
+}
+
+/* Hero banner */
+.hero {
+  background: var(--terra);
+  border-radius: 22px;
+  padding: 48px 32px;
+  text-align: center;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(255,220,180,0.18), transparent);
+  pointer-events: none;
+}
+.hero-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(250,246,237,0.65);
+  margin-bottom: 16px;
+}
+.hero-val {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(44px, 12vw, 80px);
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.hero-copy {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 18px;
+  color: rgba(250,246,237,0.8);
+}
+
+/* Disclaimer */
+.disclaimer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.65;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+/* Navigation trio at bottom of results */
+.nav-trio { display: flex; flex-direction: column; gap: 10px; }
+
+.btn-nav-back {
+  display: block;
+  width: 100%;
+  background: none;
+  border: 1.5px solid var(--border2);
+  border-radius: 14px;
+  color: var(--muted);
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  padding: 15px 32px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+.btn-nav-back:hover {
+  border-color: var(--forest);
+  color: var(--forest);
+  background: rgba(43,63,50,0.04);
+}
+
+/* Start over button */
+.btn-restart {
+  display: block;
+  width: 100%;
+  background: none;
+  border: 2px solid var(--terra);
+  border-radius: 14px;
+  color: var(--terra);
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 15px 32px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-restart:hover {
+  background: var(--terra);
+  color: var(--cream);
+}
+
+/* Clickable progress steps */
+.p-step.clickable { cursor: pointer; }
+.p-step.clickable .p-dot { transition: all 0.22s; }
+.p-step.clickable:hover .p-dot {
+  background: var(--terra2) !important;
+  border-color: var(--terra2) !important;
+  transform: scale(1.12);
+}
+.p-step.clickable:hover .p-label { color: var(--terra) !important; }
+
+/* ─── Responsive ─────────────────────────────────────────────────────── */
+@media (max-width: 500px) {
+  .exp-row        { grid-template-columns: 1fr; }
+  .custom-exp-row { grid-template-columns: 1fr 150px 34px; }
+  .mo-grid        { grid-template-columns: 1fr; }
+  .bucket-top     { flex-direction: column; }
+  .bucket-pct-col { flex-direction: row; align-items: center; gap: 10px; }
+  .totals-strip   { flex-direction: column; gap: 14px; }
+  .t-item         { padding: 0; border-right: none; border-bottom: 1px solid rgba(250,246,237,0.12); padding-bottom: 14px; }
+  .t-item:last-child { border-bottom: none; padding-bottom: 0; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- Brand -->
+  <div class="brand">
+    <div class="brand-name">Thamani</div>
+    <div class="brand-tag">Know your worth. Grow your wealth.</div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress">
+    <div class="p-step active" id="ps1">
+      <div class="p-dot" id="pd1">1</div>
+      <div class="p-label">Income</div>
+    </div>
+    <div class="p-step" id="ps2">
+      <div class="p-dot" id="pd2">2</div>
+      <div class="p-label">Expenses</div>
+    </div>
+    <div class="p-step" id="ps3">
+      <div class="p-dot" id="pd3">3</div>
+      <div class="p-label">Invest</div>
+    </div>
+    <div class="p-step" id="ps4">
+      <div class="p-dot" id="pd4">4</div>
+      <div class="p-label">Results</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       STAGE 1 — Income
+  ══════════════════════════════════════════════════════════ -->
+  <div class="stage active" id="s1">
+    <p class="eyebrow">Step 1 of 4</p>
+    <h1 class="stage-h">Let's start with<br/>what comes in.</h1>
+    <p class="stage-sub">Your monthly take-home pay after tax.</p>
+
+    <div class="income-wrap" id="incomeWrap">
+      <span class="income-prefix">KES</span>
+      <input type="text" inputmode="numeric" id="incomeIn" placeholder="0" autocomplete="off" />
+    </div>
+    <div class="err" id="e1">Please enter your monthly income to continue.</div>
+
+    <button class="btn-primary" onclick="goStage2()">Continue →</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       STAGE 2 — Expenses
+  ══════════════════════════════════════════════════════════ -->
+  <div class="stage" id="s2">
+    <p class="eyebrow">Step 2 of 4</p>
+    <h1 class="stage-h">Now, what<br/>goes out?</h1>
+    <p class="stage-sub">Enter your regular monthly expenses. Leave anything blank if it doesn't apply.</p>
+
+    <div class="expense-list" id="presetList"></div>
+    <div id="customList"></div>
+
+    <button class="add-row-btn" onclick="addCustomExp()" style="margin-bottom:8px">
+      <span style="font-size:20px;line-height:1">+</span> Add a custom expense
+    </button>
+
+    <div class="totals-strip">
+      <div class="t-item">
+        <div class="t-item-label">Monthly Income</div>
+        <div class="t-item-val" id="tIncome">KES 0</div>
+      </div>
+      <div class="t-item">
+        <div class="t-item-label">Total Expenses</div>
+        <div class="t-item-val" id="tExpenses">KES 0</div>
+      </div>
+      <div class="t-item">
+        <div class="t-item-label">Your Surplus</div>
+        <div class="t-item-val green" id="tSurplus">KES 0</div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="goStage3()">Continue →</button>
+    <button class="btn-back"    onclick="go(1)">← Back</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       STAGE 3 — Investment Allocation
+  ══════════════════════════════════════════════════════════ -->
+  <div class="stage" id="s3">
+    <p class="eyebrow">Step 3 of 4</p>
+    <h1 class="stage-h">Put your money<br/>to work.</h1>
+    <p class="stage-sub">Decide how much of your surplus to invest each month.</p>
+
+    <div class="surplus-chip">
+      Your monthly surplus is <strong id="surplusLabel">KES 0</strong>.
+    </div>
+
+    <div class="field">
+      <label class="field-label">Monthly investment amount</label>
+      <div class="kes-wrap">
+        <span class="kes-pre">KES</span>
+        <input type="text" inputmode="numeric" id="investIn" placeholder="0"
+               oninput="onInvestChange()" autocomplete="off" />
+      </div>
+      <div class="err" id="e3a">Please enter an investment amount.</div>
+      <div class="err" id="e3b">This exceeds your available surplus.</div>
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="sec-title">Choose a starting profile</div>
+    <p class="sec-sub">Pick the one that matches your goals — you can fine-tune the percentages below.</p>
+
+    <div class="profile-list">
+
+      <div class="profile-card" id="pc-starter" onclick="pickProfile('starter')">
+        <div class="pc-head">
+          <div class="pc-name">Starter</div>
+          <div class="pc-check" id="ck-starter">✓</div>
+        </div>
+        <div class="pc-desc">For first-time investors building a foundation.</div>
+        <div class="pill-row">
+          <span class="pill pill-p">60% Preserve</span>
+          <span class="pill pill-g">40% Grow</span>
+          <span class="pill pill-e dim">0% Earn</span>
+          <span class="pill pill-b dim">0% Build</span>
+        </div>
+      </div>
+
+      <div class="profile-card" id="pc-homeowner" onclick="pickProfile('homeowner')">
+        <div class="pc-head">
+          <div class="pc-name">Homeowner</div>
+          <div class="pc-check" id="ck-homeowner">✓</div>
+        </div>
+        <div class="pc-desc">For professionals saving toward a property deposit.</div>
+        <div class="pill-row">
+          <span class="pill pill-p">70% Preserve</span>
+          <span class="pill pill-g">20% Grow</span>
+          <span class="pill pill-e">10% Earn</span>
+          <span class="pill pill-b dim">0% Build</span>
+        </div>
+      </div>
+
+      <div class="profile-card" id="pc-income" onclick="pickProfile('income')">
+        <div class="pc-head">
+          <div class="pc-name">Income Investor</div>
+          <div class="pc-check" id="ck-income">✓</div>
+        </div>
+        <div class="pc-desc">For professionals whose goal is investment income that rivals their salary.</div>
+        <div class="pill-row">
+          <span class="pill pill-p">20% Preserve</span>
+          <span class="pill pill-g">30% Grow</span>
+          <span class="pill pill-e">50% Earn</span>
+          <span class="pill pill-b dim">0% Build</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="sec-title">Your four buckets</div>
+    <p class="sec-sub">Set the percentage for each bucket and add your specific instruments. Must total 100%.</p>
+
+    <div class="alloc-bar">
+      <span class="alloc-bar-label">Total allocated</span>
+      <span class="alloc-num warn" id="allocNum">0%</span>
+    </div>
+    <div class="alloc-hint" id="allocHint">Needs to reach 100% before you can continue.</div>
+
+    <!-- PRESERVE -->
+    <div class="bucket" data-b="preserve">
+      <div class="bucket-top">
+        <div class="bucket-info">
+          <div class="b-emoji">🟢</div>
+          <div class="b-name">Preserve</div>
+          <div class="b-desc">Your money is safe here and you can access it anytime. Think of this as your personal upgraded savings account — it earns more than a bank but stays within reach when life happens unexpectedly.</div>
+          <div class="b-eg">e.g. Etica MMF, CIC Money Market Fund, savings accounts, T-bills</div>
+        </div>
+        <div class="bucket-pct-col">
+          <div class="bpc-label">Allocation</div>
+          <input type="number" class="bpc-input" id="p-preserve" value="0" min="0" max="100"
+                 oninput="onAllocChange()" />
+          <div class="bpc-pct">%</div>
+          <div class="bpc-mo" id="mo-preserve">KES <strong>0</strong>/mo</div>
+        </div>
+      </div>
+      <div class="bucket-bottom">
+        <div class="instr-list" id="il-preserve"></div>
+        <button class="add-row-btn" onclick="addInstr('preserve')">+ Add instrument</button>
+      </div>
+    </div>
+
+    <!-- GROW -->
+    <div class="bucket" data-b="grow">
+      <div class="bucket-top">
+        <div class="bucket-info">
+          <div class="b-emoji">🌿</div>
+          <div class="b-name">Grow</div>
+          <div class="b-desc">This is where you plant seeds for your future self. You won't touch this money for years, but when you do, it will have multiplied — the longer you leave it, the harder it works.</div>
+          <div class="b-eg">e.g. Mansa X Mutual Fund, Cytonn High Yield, unit trusts, equities</div>
+        </div>
+        <div class="bucket-pct-col">
+          <div class="bpc-label">Allocation</div>
+          <input type="number" class="bpc-input" id="p-grow" value="0" min="0" max="100"
+                 oninput="onAllocChange()" />
+          <div class="bpc-pct">%</div>
+          <div class="bpc-mo" id="mo-grow">KES <strong>0</strong>/mo</div>
+        </div>
+      </div>
+      <div class="bucket-bottom">
+        <div class="instr-list" id="il-grow"></div>
+        <button class="add-row-btn" onclick="addInstr('grow')">+ Add instrument</button>
+      </div>
+    </div>
+
+    <!-- EARN -->
+    <div class="bucket" data-b="earn">
+      <div class="bucket-top">
+        <div class="bucket-info">
+          <div class="b-emoji">🌸</div>
+          <div class="b-name">Earn</div>
+          <div class="b-desc">This money pays you back regularly — monthly, quarterly, or annually. Instead of waiting for your salary, your investments start sending you income too. The goal: one day your investments earn more than your job does.</div>
+          <div class="b-eg">e.g. Kenya Infrastructure Bonds, REITs, dividend stocks, corporate bonds</div>
+        </div>
+        <div class="bucket-pct-col">
+          <div class="bpc-label">Allocation</div>
+          <input type="number" class="bpc-input" id="p-earn" value="0" min="0" max="100"
+                 oninput="onAllocChange()" />
+          <div class="bpc-pct">%</div>
+          <div class="bpc-mo" id="mo-earn">KES <strong>0</strong>/mo</div>
+        </div>
+      </div>
+      <div class="bucket-bottom">
+        <div class="instr-list" id="il-earn"></div>
+        <button class="add-row-btn" onclick="addInstr('earn')">+ Add instrument</button>
+      </div>
+    </div>
+
+    <!-- BUILD -->
+    <div class="bucket" data-b="build">
+      <div class="bucket-top">
+        <div class="bucket-info">
+          <div class="b-emoji">🏗️</div>
+          <div class="b-name">Build</div>
+          <div class="b-desc">Land. Property. Real assets you can see and touch. This bucket is for the long game — building something that holds value across generations, not just years.</div>
+          <div class="b-eg">e.g. Real estate, land, infrastructure funds</div>
+        </div>
+        <div class="bucket-pct-col">
+          <div class="bpc-label">Allocation</div>
+          <input type="number" class="bpc-input" id="p-build" value="0" min="0" max="100"
+                 oninput="onAllocChange()" />
+          <div class="bpc-pct">%</div>
+          <div class="bpc-mo" id="mo-build">KES <strong>0</strong>/mo</div>
+        </div>
+      </div>
+      <div class="bucket-bottom">
+        <div class="instr-list" id="il-build"></div>
+        <button class="add-row-btn" onclick="addInstr('build')">+ Add instrument</button>
+      </div>
+    </div>
+
+    <div class="err" id="e3c">Your allocations must total exactly 100% before continuing.</div>
+
+    <button class="btn-primary" onclick="goStage4()">See my results →</button>
+    <button class="btn-back"    onclick="go(2)">← Back</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       STAGE 4 — Results
+  ══════════════════════════════════════════════════════════ -->
+  <div class="stage" id="s4">
+    <p class="eyebrow">Your Results</p>
+    <h1 class="stage-h">Here's your<br/>money picture.</h1>
+    <p class="stage-sub">What your money is doing, and where it's going every month.</p>
+
+    <div class="sec-title">Monthly allocation</div>
+    <p class="sec-sub">Your KES <span id="outInvest">0</span> invested each month, broken down.</p>
+    <div class="mo-grid" id="moGrid"></div>
+
+    <div class="sep"></div>
+
+    <div class="sec-title">Projected portfolio growth</div>
+    <p class="sec-sub">Investing the same amount monthly, compounded annually at your specified rates.</p>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Total portfolio value over time</div>
+      <svg id="growthChart" viewBox="0 0 620 220" xmlns="http://www.w3.org/2000/svg" aria-label="Portfolio growth chart"></svg>
+    </div>
+
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr id="tblHead"></tr></thead>
+        <tbody id="tblBody"></tbody>
+      </table>
+    </div>
+
+    <div class="sep"></div>
+
+    <!-- Hero number -->
+    <div class="hero">
+      <div class="hero-label">Your Free Money This Month</div>
+      <div class="hero-val" id="heroNum">KES 0</div>
+      <div class="hero-copy">This is yours. Spend it well.</div>
+    </div>
+
+    <div class="disclaimer">
+      Projections are estimates based on your inputted rates. Not financial advice.<br/>
+      Past returns do not guarantee future performance.
+    </div>
+
+    <div class="nav-trio">
+      <button class="btn-nav-back" onclick="goBack(3)">← Adjust investments</button>
+      <button class="btn-nav-back" onclick="goBack(2)">← Adjust expenses</button>
+      <button class="btn-restart"  onclick="restart()">Start over</button>
+    </div>
+  </div>
+
+</div><!-- /shell -->
+
+<script>
+/* ════════════════════════════════════════════════════════
+   STATE
+════════════════════════════════════════════════════════ */
+const S = {
+  income: 0,
+  expenses: {},          // preset keys → amount
+  custom: [],            // [{id, name, amount, alive}]
+  surplus: 0,
+  invest: 0,
+  pct: { preserve: 0, grow: 0, earn: 0, build: 0 },
+  instrs: { preserve: [], grow: [], earn: [], build: [] },
+  maxStage: 1            // highest stage the user has reached
+  // instr: {id, name, rate, alive}
+};
+
+const BUCKETS = ['preserve','grow','earn','build'];
+
+const PRESET_EXPS = [
+  { key: 'rent',      label: 'Rent / Mortgage',                       icon: '🏠' },
+  { key: 'utilities', label: 'Utilities (electricity, water, internet)', icon: '💡' },
+  { key: 'transport', label: 'Transport',                               icon: '🚌' },
+  { key: 'food',      label: 'Food and groceries',                      icon: '🛒' },
+  { key: 'airtime',   label: 'Airtime and data',                        icon: '📱' },
+];
+
+const PROFILES = {
+  starter:   { preserve: 60, grow: 40, earn:  0, build: 0 },
+  homeowner: { preserve: 70, grow: 20, earn: 10, build: 0 },
+  income:    { preserve: 20, grow: 30, earn: 50, build: 0 },
+};
+
+const BUCKET_META = {
+  preserve: { emoji: '🟢', label: 'Preserve', cls: 'preserve' },
+  grow:     { emoji: '🌿', label: 'Grow',     cls: 'grow'     },
+  earn:     { emoji: '🌸', label: 'Earn',     cls: 'earn'     },
+  build:    { emoji: '🏗️', label: 'Build',    cls: 'build'    },
+};
+
+let customIdSeq  = 0;
+let instrIdSeq   = 0;
+
+/* ════════════════════════════════════════════════════════
+   HELPERS
+════════════════════════════════════════════════════════ */
+function kes(n)    { return 'KES ' + Math.round(n).toLocaleString('en-KE'); }
+
+// Parse a KES input value safely as a plain integer.
+// Strips any non-digit characters (commas, spaces, stray decimals) before parsing.
+// Uses parseInt — never parseFloat — so large integers are never corrupted by float coercion.
+function parseKES(raw) {
+  const digits = String(raw == null ? '' : raw).replace(/[^0-9]/g, '');
+  return digits === '' ? 0 : parseInt(digits, 10);
+}
+
+// Read an input field as a safe KES integer.
+function v(id) { return parseKES(document.getElementById(id).value); }
+
+// 3-significant-figure shorthand for all table cells.
+// <1 000 → plain integer; ≥1K → e.g. 502K, 3.8M, 20.3B, 1.25T
+function numFmt(n) {
+  if (!n || n === 0) return '—';
+  const abs = Math.abs(n);
+  if (abs < 1000)  return Math.round(n).toString();
+  if (abs < 1e6)   return _sf3(n / 1e3)  + 'K';
+  if (abs < 1e9)   return _sf3(n / 1e6)  + 'M';
+  if (abs < 1e12)  return _sf3(n / 1e9)  + 'B';
+  return               _sf3(n / 1e12) + 'T';
+}
+function _sf3(x) {
+  // toPrecision(3) then strip trailing decimal zeros
+  return parseFloat(x.toPrecision(3)).toString();
+}
+
+// ── Largest Remainder Method ─────────────────────────────────────────────
+// Distributes an integer `total` across an array of `percentages` (0-100).
+// Guarantees: sum of results === total, always, with no floating-point drift.
+function distributeByPercentage(total, percentages) {
+  const t = Math.round(total);
+  const floored = percentages.map((p, i) => ({
+    value:     Math.floor(t * p / 100),
+    remainder: (t * p / 100) % 1,
+    index:     i
+  }));
+
+  const flooredSum = floored.reduce((sum, x) => sum + x.value, 0);
+  const diff       = t - flooredSum;   // number of extra 1-unit tokens to award
+
+  // Award extras to items with the largest fractional remainders
+  floored
+    .sort((a, b) => b.remainder - a.remainder)
+    .slice(0, diff)
+    .forEach(x => x.value++);
+
+  // Restore original order before returning
+  return floored
+    .sort((a, b) => a.index - b.index)
+    .map(x => x.value);
+}
+
+// Split invest across active buckets using LRM.
+// Returns a {bucket: amount} map; inactive buckets get 0.
+function calcBucketAmounts(total) {
+  const active = BUCKETS.filter(b => S.pct[b] > 0);
+  const result = Object.fromEntries(BUCKETS.map(b => [b, 0]));
+  if (!active.length) return result;
+
+  const pcts    = active.map(b => S.pct[b]);
+  const amounts = distributeByPercentage(total, pcts);
+  active.forEach((b, i) => { result[b] = amounts[i]; });
+  return result;
+}
+
+// Split `total` evenly across `count` instruments using LRM (equal percentages).
+function distributeEqual(total, count) {
+  if (count <= 0) return [];
+  const equalPcts = Array(count).fill(100 / count);
+  return distributeByPercentage(total, equalPcts);
+}
+
+// Bucket-specific instrument name placeholders
+const INSTR_PLACEHOLDER = {
+  preserve: 'e.g. Etica MMF, T-bill',
+  grow:     'e.g. Mansa X, unit trust',
+  earn:     'e.g. Infrastructure Bond, REIT',
+  build:    'e.g. Land purchase, REIT fund',
+};
+
+
+/* ════════════════════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════════════════════ */
+function go(n) {
+  if (n > S.maxStage) S.maxStage = n;
+  document.querySelectorAll('.stage').forEach(el => el.classList.remove('active'));
+  document.getElementById('s' + n).classList.add('active');
+  for (let i = 1; i <= 4; i++) {
+    const s  = document.getElementById('ps' + i);
+    const pd = document.getElementById('pd' + i);
+    s.classList.remove('active', 'done', 'clickable');
+    s.onclick = null;
+    if (i === n) {
+      pd.textContent = i;
+      s.classList.add('active');
+    } else if (i <= S.maxStage) {
+      pd.textContent = '✓';
+      s.classList.add('done', 'clickable');
+      s.onclick = ((step) => () => goBack(step))(i);
+    } else {
+      pd.textContent = i;
+    }
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Navigate back to a previously visited stage, restoring context without
+// wiping any data the user has already entered.
+function goBack(n) {
+  if (n === 2) {
+    buildExpenseUI();
+    refreshTotals();
+  } else if (n === 3) {
+    document.getElementById('surplusLabel').textContent = kes(S.surplus);
+    if (S.invest) document.getElementById('investIn').value = S.invest;
+    onAllocChange();
+  } else if (n === 4) {
+    buildOutput();
+  }
+  go(n);
+}
+
+/* ════════════════════════════════════════════════════════
+   STAGE 1 → 2
+════════════════════════════════════════════════════════ */
+function goStage2() {
+  const val = v('incomeIn');
+  const err = document.getElementById('e1');
+  if (val <= 0) { err.classList.add('show'); return; }
+  err.classList.remove('show');
+  S.income = val;
+  buildExpenseUI();
+  refreshTotals();
+  go(2);
+}
+
+/* ════════════════════════════════════════════════════════
+   STAGE 2 EXPENSES
+════════════════════════════════════════════════════════ */
+function buildExpenseUI() {
+  const list = document.getElementById('presetList');
+  list.innerHTML = '';
+  PRESET_EXPS.forEach(p => {
+    S.expenses[p.key] = S.expenses[p.key] || 0;
+    const row = document.createElement('div');
+    row.className = 'exp-row';
+    row.innerHTML = `
+      <div class="exp-label"><span class="exp-icon">${p.icon}</span>${p.label}</div>
+      <div class="exp-kes">
+        <span class="kes-pre">KES</span>
+        <input type="text" inputmode="numeric" placeholder="0" value="${S.expenses[p.key] || ''}"
+               oninput="S.expenses['${p.key}']=parseKES(this.value); refreshTotals()" />
+      </div>`;
+    list.appendChild(row);
+  });
+}
+
+function addCustomExp() {
+  const id = ++customIdSeq;
+  S.custom.push({ id, name: '', amount: 0, alive: true });
+  const wrap = document.getElementById('customList');
+  const row  = document.createElement('div');
+  row.className = 'custom-exp-row';
+  row.id = 'ce-' + id;
+  row.innerHTML = `
+    <input class="name-in" type="text" placeholder="e.g. Gym, School fees"
+           oninput="setCustomName(${id}, this.value)" />
+    <div class="exp-kes">
+      <span class="kes-pre">KES</span>
+      <input type="text" inputmode="numeric" placeholder="0"
+             oninput="setCustomAmt(${id}, this.value)" />
+    </div>
+    <button class="rm-btn" onclick="removeCustomExp(${id})">✕</button>`;
+  wrap.appendChild(row);
+}
+
+function setCustomName(id, v) { const c = S.custom.find(x=>x.id===id); if(c) c.name = v; }
+function setCustomAmt(id, val) {
+  const c = S.custom.find(x=>x.id===id);
+  if (c) { c.amount = parseKES(val); refreshTotals(); }
+}
+function removeCustomExp(id) {
+  const c = S.custom.find(x=>x.id===id);
+  if (c) c.alive = false;
+  const el = document.getElementById('ce-' + id);
+  if (el) el.remove();
+  refreshTotals();
+}
+
+function refreshTotals() {
+  const preTotal  = Object.values(S.expenses).reduce((a,b)=>a+b,0);
+  const custTotal = S.custom.filter(c=>c.alive).reduce((a,c)=>a+c.amount,0);
+  const expTotal  = preTotal + custTotal;
+  const surplus   = S.income - expTotal;
+  S.surplus = surplus;
+
+  document.getElementById('tIncome').textContent   = kes(S.income);
+  document.getElementById('tExpenses').textContent = kes(expTotal);
+  const sEl = document.getElementById('tSurplus');
+  sEl.textContent = kes(surplus);
+  sEl.className   = 't-item-val ' + (surplus >= 0 ? 'green' : 'red');
+}
+
+/* ════════════════════════════════════════════════════════
+   STAGE 2 → 3
+════════════════════════════════════════════════════════ */
+function goStage3() {
+  refreshTotals();
+  document.getElementById('surplusLabel').textContent = kes(S.surplus);
+  go(3);
+}
+
+/* ════════════════════════════════════════════════════════
+   STAGE 3: PROFILES
+════════════════════════════════════════════════════════ */
+function pickProfile(key) {
+  ['starter','homeowner','income'].forEach(k => {
+    document.getElementById('pc-' + k).classList.remove('sel');
+  });
+  document.getElementById('pc-' + key).classList.add('sel');
+  const p = PROFILES[key];
+  BUCKETS.forEach(b => {
+    document.getElementById('p-' + b).value = p[b];
+    S.pct[b] = p[b];
+  });
+  onAllocChange();
+}
+
+/* ════════════════════════════════════════════════════════
+   STAGE 3: ALLOCATION
+════════════════════════════════════════════════════════ */
+function onInvestChange() {
+  S.invest = v('investIn');
+  onAllocChange();
+}
+
+function onAllocChange() {
+  const invest = v('investIn');   // raw typed value — no pre-rounding
+
+  // Read all pct inputs first
+  let totalPct = 0;
+  BUCKETS.forEach(b => {
+    S.pct[b] = parseFloat(document.getElementById('p-'+b).value) || 0;
+    totalPct += S.pct[b];
+  });
+
+  // Exact bucket amounts — sum is guaranteed to equal Math.round(invest)
+  const amounts = calcBucketAmounts(invest);
+  BUCKETS.forEach(b => {
+    document.getElementById('mo-'+b).innerHTML =
+      `KES <strong>${amounts[b].toLocaleString('en-KE')}</strong>/mo`;
+  });
+
+  const num = document.getElementById('allocNum');
+  const rounded = Math.round(totalPct);
+  num.textContent = rounded + '%';
+  num.className   = 'alloc-num ' + (rounded === 100 ? 'ok' : 'warn');
+  document.getElementById('allocHint').textContent =
+    rounded === 100 ? "You're all set — 100% allocated." :
+    rounded  < 100  ? `${100 - rounded}% still to allocate.` :
+                      `${rounded - 100}% over — please reduce.`;
+}
+
+/* ════════════════════════════════════════════════════════
+   STAGE 3: INSTRUMENTS
+════════════════════════════════════════════════════════ */
+function addInstr(bucket) {
+  const id = ++instrIdSeq;
+  S.instrs[bucket].push({ id, name: '', rate: 0, balance: 0, alive: true });
+  const list = document.getElementById('il-' + bucket);
+  const card = document.createElement('div');
+  card.className = 'instr-card';
+  card.id = 'ir-' + id;
+  card.innerHTML = `
+    <div class="instr-row">
+      <input class="instr-text" type="text" placeholder="${INSTR_PLACEHOLDER[bucket] || 'Instrument name'}"
+             oninput="setIName('${bucket}',${id},this.value)" />
+      <div class="rate-wrap">
+        <input type="number" min="0" max="100" step="0.1" placeholder="10"
+               oninput="setIRate('${bucket}',${id},this.value)" />
+        <span class="rate-suf">%</span>
+      </div>
+      <button class="rm-btn" onclick="rmInstr('${bucket}',${id})">✕</button>
+    </div>
+    <div class="instr-balance-row">
+      <span class="instr-bal-label">Current balance (optional):</span>
+      <div class="instr-bal-wrap">
+        <span class="bal-pre">KES</span>
+        <input type="text" inputmode="numeric" placeholder="0 — leave blank if starting fresh"
+               oninput="setIBal('${bucket}',${id},this.value)" />
+      </div>
+    </div>`;
+  list.appendChild(card);
+}
+
+function setIName(b, id, val) { const i = S.instrs[b].find(x=>x.id===id); if(i) i.name=val; }
+function setIRate(b, id, val) { const i = S.instrs[b].find(x=>x.id===id); if(i) i.rate=parseFloat(val)||0; }
+function setIBal(b, id, val)  { const i = S.instrs[b].find(x=>x.id===id); if(i) i.balance=parseKES(val); }
+function rmInstr(b, id) {
+  const i = S.instrs[b].find(x=>x.id===id);
+  if (i) i.alive = false;
+  const el = document.getElementById('ir-' + id);
+  if (el) el.remove();
+}
+
+/* ════════════════════════════════════════════════════════
+   STAGE 3 → 4
+════════════════════════════════════════════════════════ */
+function goStage4() {
+  // Validate invest
+  const invest = v('investIn');
+  if (invest <= 0) { document.getElementById('e3a').classList.add('show'); return; }
+  document.getElementById('e3a').classList.remove('show');
+  if (invest > S.surplus) { document.getElementById('e3b').classList.add('show'); return; }
+  document.getElementById('e3b').classList.remove('show');
+  S.invest = invest;
+
+  // Validate alloc total — use rounding to guard against floating-point drift
+  const total = BUCKETS.reduce((s,b) => s + (S.pct[b] || 0), 0);
+  if (Math.round(total) !== 100) { document.getElementById('e3c').classList.add('show'); return; }
+  document.getElementById('e3c').classList.remove('show');
+
+  buildOutput();
+  go(4);
+}
+
+/* ════════════════════════════════════════════════════════
+   OUTPUT
+════════════════════════════════════════════════════════ */
+function buildOutput() {
+  // S.invest is the exact number the user typed — preserve it precisely.
+  // calcBucketAmounts will do Math.round internally as its first step.
+  const invest     = S.invest;
+  const bucketAmts = calcBucketAmounts(invest);
+
+  document.getElementById('outInvest').textContent = Math.round(invest).toLocaleString('en-KE');
+
+  /* ── Monthly cards ── */
+  const grid = document.getElementById('moGrid');
+  grid.innerHTML = '';
+
+  BUCKETS.forEach(b => {
+    const monthly = bucketAmts[b];
+    if (!monthly) return;
+    const meta = BUCKET_META[b];
+    const live = S.instrs[b].filter(i => i.alive && i.name);
+
+    let instrHtml = '';
+    if (live.length) {
+      // Split bucket monthly across instruments using Largest Remainder Method
+      const amounts = distributeEqual(monthly, live.length);
+      instrHtml = live.map((ins, idx) => {
+        const lines = [
+          `<div class="mo-instr">
+            <span>${ins.name}</span>
+            <span>${amounts[idx].toLocaleString('en-KE')}/mo</span>
+          </div>`
+        ];
+        if (ins.balance > 0) lines.push(
+          `<div class="mo-instr" style="opacity:0.65">
+            <span>↳ existing balance</span>
+            <span>${Math.round(ins.balance).toLocaleString('en-KE')}</span>
+          </div>`
+        );
+        return lines.join('');
+      }).join('');
+    }
+
+    grid.innerHTML += `
+      <div class="mo-card ${meta.cls}">
+        <div class="mo-emoji">${meta.emoji}</div>
+        <div class="mo-bucket-name">${meta.label}</div>
+        <div class="mo-amount">${kes(monthly)}</div>
+        <span class="mo-pct">${S.pct[b]}% of portfolio</span>
+        <div class="mo-instrs">${instrHtml}</div>
+      </div>`;
+  });
+
+  /* ── Projection table ── */
+  const YEARS = [1, 3, 5, 7, 10, 20, 30, 40];
+
+  document.getElementById('tblHead').innerHTML =
+    '<th>Instrument</th>' +
+    YEARS.map(y => `<th>${y}yr</th>`).join('');
+
+  const tbody     = document.getElementById('tblBody');
+  tbody.innerHTML = '';
+  const colTotals = new Array(YEARS.length).fill(0);
+
+  BUCKETS.forEach(b => {
+    const monthly = bucketAmts[b];
+    if (!monthly) return;
+    const meta = BUCKET_META[b];
+    const live = S.instrs[b].filter(i => i.alive);
+
+    if (!live.length) {
+      const vals = YEARS.map(y => {
+        const fv = monthly * y * 12;
+        colTotals[YEARS.indexOf(y)] += fv;
+        return `<td>${numFmt(fv)}</td>`;
+      }).join('');
+      tbody.innerHTML += `<tr class="tr-bucket tr-bucket-${b}">
+        <td>${meta.emoji} ${meta.label} — ${S.pct[b]}% · ${monthly.toLocaleString('en-KE')}/mo (no instruments)</td>${vals}</tr>`;
+      return;
+    }
+
+    // Split bucket monthly across instruments using Largest Remainder Method
+    const instrAmts = distributeEqual(monthly, live.length);
+    const bktSums   = new Array(YEARS.length).fill(0);
+
+    const instrRows = live.map((ins, idx) => {
+      const pmt  = instrAmts[idx];
+      const rate = (ins.rate || 0) / 100;
+      const bal  = ins.balance || 0;
+
+      const perYear = YEARS.map(y => {
+        const fvBal = bal > 0 ? bal * Math.pow(1 + rate, y) : 0;
+        let fvPmt = 0;
+        if (pmt > 0) {
+          if (rate <= 0) { fvPmt = pmt * y * 12; }
+          else { const r = rate / 12, n = y * 12; fvPmt = pmt * (Math.pow(1 + r, n) - 1) / r; }
+        }
+        return { fvBal, fvPmt, fv: fvBal + fvPmt };
+      });
+
+      perYear.forEach(({ fv }, yi) => { bktSums[yi] += fv; });
+
+      const dName  = ins.name || 'Unnamed';
+      const rLabel = ins.rate ? ` · ${ins.rate}% p.a.` : '';
+      const combinedCells = perYear.map(({ fv }) => `<td>${numFmt(fv)}</td>`).join('');
+
+      let rows = `<tr class="tr-instr tr-instr-${b}">
+        <td title="${dName}${ins.rate ? ` — ${ins.rate}% p.a.` : ''}">↳ ${dName}${rLabel}</td>${combinedCells}</tr>`;
+
+      if (bal > 0) {
+        const balCells = perYear.map(({ fvBal }) => `<td>${numFmt(fvBal)}</td>`).join('');
+        const pmtCells = perYear.map(({ fvPmt }) => `<td>${numFmt(fvPmt)}</td>`).join('');
+        rows += `<tr class="tr-bal-row tr-bal-${b}">
+          <td>&nbsp;&nbsp;&nbsp;↳ balance (${Math.round(bal).toLocaleString('en-KE')})</td>${balCells}</tr>`;
+        rows += `<tr class="tr-bal-row tr-bal-${b}">
+          <td>&nbsp;&nbsp;&nbsp;↳ contributions (${pmt.toLocaleString('en-KE')}/mo)</td>${pmtCells}</tr>`;
+      }
+      return rows;
+    }).join('');
+
+    // Bucket subtotal row
+    const bktCells = bktSums.map((v2, yi) => {
+      colTotals[yi] += v2;
+      return `<td>${numFmt(v2)}</td>`;
+    }).join('');
+
+    tbody.innerHTML += `<tr class="tr-bucket tr-bucket-${b}">
+      <td>${meta.emoji} ${meta.label} — ${S.pct[b]}% · ${monthly.toLocaleString('en-KE')}/mo</td>${bktCells}</tr>`;
+    tbody.innerHTML += instrRows;
+  });
+
+  // Grand total row
+  const totCells = colTotals.map(v2 => `<td>${numFmt(v2)}</td>`).join('');
+  tbody.innerHTML += `<tr class="tr-total"><td>Total Portfolio</td>${totCells}</tr>`;
+
+  /* ── Hero free money ── */
+  const free = Math.max(0, S.surplus - invest);
+  document.getElementById('heroNum').textContent = kes(free);
+
+  /* ── Growth chart ── */
+  drawChart(YEARS, colTotals);
+}
+
+/* ════════════════════════════════════════════════════════
+   GROWTH CHART
+════════════════════════════════════════════════════════ */
+function drawChart(years, totals) {
+  const svg    = document.getElementById('growthChart');
+  const W      = 620, H = 220;
+  const padL   = 62, padR = 16, padT = 18, padB = 36;
+  const plotW  = W - padL - padR;
+  const plotH  = H - padT - padB;
+  const n      = years.length;
+  const maxVal = Math.max(...totals, 1);
+
+  // ── Abbreviate y-axis label ──
+  function abbr(v) {
+    if (v >= 1e12) return (v / 1e12).toFixed(v >= 10e12 ? 0 : 1) + 'T';
+    if (v >= 1e9)  return (v / 1e9) .toFixed(v >= 10e9  ? 0 : 1) + 'B';
+    if (v >= 1e6)  return (v / 1e6) .toFixed(v >= 10e6  ? 0 : 1) + 'M';
+    if (v >= 1e3)  return (v / 1e3) .toFixed(0) + 'K';
+    return Math.round(v).toString();
+  }
+
+  // ── Compute nice Y ticks ──
+  function niceTicks(max, count) {
+    const raw  = max / count;
+    const mag  = Math.pow(10, Math.floor(Math.log10(raw)));
+    const nice = [1, 2, 2.5, 5, 10].map(f => f * mag).find(f => f >= raw) || raw;
+    return Array.from({ length: count + 1 }, (_, i) => i * nice).filter(v => v <= max * 1.05);
+  }
+
+  const ticks = niceTicks(maxVal, 4);
+  const yMax  = ticks[ticks.length - 1];
+
+  // ── Map data → SVG coordinates ──
+  const px = (i) => padL + (i / (n - 1)) * plotW;
+  const py = (v) => padT + plotH - (v / yMax) * plotH;
+
+  // ── Build smooth monotone cubic path ──
+  function smoothPath(pts) {
+    if (pts.length < 2) return '';
+    let d = `M ${pts[0].x},${pts[0].y}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i], p1 = pts[i + 1];
+      const cpx = (p0.x + p1.x) / 2;
+      d += ` C ${cpx},${p0.y} ${cpx},${p1.y} ${p1.x},${p1.y}`;
+    }
+    return d;
+  }
+
+  const pts = totals.map((v, i) => ({ x: px(i), y: py(v) }));
+  const linePath = smoothPath(pts);
+
+  // Area path: same curve, closed down to the baseline
+  const areaPath = linePath
+    + ` L ${pts[pts.length-1].x},${padT + plotH} L ${pts[0].x},${padT + plotH} Z`;
+
+  // ── Assemble SVG ──
+  const gradId = 'cg';
+  let html = `
+    <defs>
+      <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#2b3f32" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#2b3f32" stop-opacity="0"/>
+      </linearGradient>
+    </defs>`;
+
+  // Y-axis ticks + horizontal hairlines (very subtle)
+  ticks.forEach(tv => {
+    const y = py(tv);
+    if (tv === 0) return;
+    html += `
+      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}"
+            stroke="#cec3b0" stroke-width="0.5" stroke-dasharray="3,4"/>
+      <text x="${padL - 6}" y="${y + 4}" text-anchor="end"
+            font-family="'Instrument Sans',sans-serif" font-size="9" fill="#a39485">${abbr(tv)}</text>`;
+  });
+
+  // Baseline
+  const baseY = padT + plotH;
+  html += `<line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}"
+                 stroke="#bdb0a0" stroke-width="1"/>`;
+
+  // Area fill
+  html += `<path d="${areaPath}" fill="url(#${gradId})"/>`;
+
+  // Line
+  html += `<path d="${linePath}" fill="none" stroke="#2b3f32" stroke-width="2.5"
+                 stroke-linejoin="round" stroke-linecap="round"/>`;
+
+  // Data dots + x-axis labels + value callouts
+  pts.forEach((p, i) => {
+    const isLast = i === pts.length - 1;
+    const val    = totals[i];
+
+    // Dot
+    html += `<circle cx="${p.x}" cy="${p.y}" r="${isLast ? 5 : 3.5}"
+               fill="${isLast ? '#2b3f32' : '#faf6ed'}" stroke="#2b3f32"
+               stroke-width="${isLast ? 0 : 2}"/>`;
+
+    // X-axis label (year)
+    html += `<text x="${p.x}" y="${baseY + 16}" text-anchor="middle"
+               font-family="'Instrument Sans',sans-serif" font-size="9.5" fill="#7d6f62">${years[i]}yr</text>`;
+
+    // Callout on last point
+    if (isLast) {
+      const label = abbr(val);
+      const lx    = Math.min(p.x + 2, W - padR - 38);
+      html += `
+        <text x="${lx}" y="${p.y - 10}" text-anchor="middle"
+              font-family="'Fraunces',serif" font-size="12" font-weight="700" fill="#2b3f32">${label}</text>`;
+    }
+  });
+
+  svg.innerHTML = html;
+}
+
+/* ════════════════════════════════════════════════════════
+   RESTART
+════════════════════════════════════════════════════════ */
+function restart() {
+  S.income  = 0;
+  S.expenses = {};
+  S.custom   = [];
+  S.surplus  = 0;
+  S.invest   = 0;
+  S.maxStage = 1;
+  S.pct      = { preserve: 0, grow: 0, earn: 0, build: 0 };
+  S.instrs   = { preserve: [], grow: [], earn: [], build: [] };
+
+  document.getElementById('incomeIn').value  = '';
+  document.getElementById('investIn').value  = '';
+  document.getElementById('presetList').innerHTML = '';
+  document.getElementById('customList').innerHTML = '';
+  BUCKETS.forEach(b => {
+    document.getElementById('p-' + b).value  = 0;
+    document.getElementById('il-' + b).innerHTML = '';
+    document.getElementById('mo-' + b).innerHTML = 'KES <strong>0</strong>/mo';
+  });
+  ['starter','homeowner','income'].forEach(k =>
+    document.getElementById('pc-' + k).classList.remove('sel'));
+  document.getElementById('allocNum').textContent  = '0%';
+  document.getElementById('allocNum').className    = 'alloc-num warn';
+  document.getElementById('allocHint').textContent = 'Needs to reach 100% before you can continue.';
+
+  go(1);
+}
+
+/* ════════════════════════════════════════════════════════
+   INIT
+════════════════════════════════════════════════════════ */
+document.getElementById('incomeIn').addEventListener('keydown', e => {
+  if (e.key === 'Enter') goStage2();
+});
+</script>
+</body>
+</html>
